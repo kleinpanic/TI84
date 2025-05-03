@@ -2,14 +2,13 @@
 CC = gcc
 
 # Directories
-SRC_DIR = ../src
-OBJ_DIR = ../obj
-INCLUDE_DIR = ../include
-BUILD_DIR = .
+SRC_DIR = src
+OBJ_DIR = obj
+INCLUDE_DIR = include
 
 # Flags
 CFLAGS = -I$(INCLUDE_DIR) -Wall
-LDFLAGS = -lSDL2 -lSDL2_ttf -lm  # Added -lSDL2_ttf for text rendering
+LDFLAGS = -lSDL2 -lSDL2_ttf -lm  
 
 # Source files
 SRC_FILES = $(wildcard $(SRC_DIR)/*.c)
@@ -18,7 +17,7 @@ SRC_FILES = $(wildcard $(SRC_DIR)/*.c)
 OBJ_FILES = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))
 
 # Target executable
-TARGET = $(BUILD_DIR)/ti84_emulator
+TARGET = TI84
 
 # Rule to build the target
 all: directories $(TARGET)
