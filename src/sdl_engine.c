@@ -44,17 +44,17 @@ int selected_option = 0;
 
 // Function prototypes
 void draw_button(int x, int y, int w, int h, SDL_Color color, const char* label);
-void update_screen();
+void update_screen(void);
 void append_to_expression(char c);
 void append_to_expression_string(const char* str);
 void handle_key(SDL_Keycode key);
 void handle_mouse_click(int x, int y);
-void handle_on_button();
-void handle_q_button();
-void handle_enter();
-void clear_screen();
-void handle_del_button();
-void render_mode_screen();
+void handle_on_button(void);
+void handle_q_button(void);
+void handle_enter(void);
+void clear_screen(void);
+void handle_del_button(void);
+void render_mode_screen(void);
 void draw_text(int x, int y, const char* text, SDL_Color color);
 
 // Initialize SDL and SDL_ttf
@@ -76,6 +76,10 @@ int init_sdl() {
     }
 
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    if (renderer == NULL) {
+        printf("Renderer could not be created! SDL_Error: %s\n", SDL_GetError());
+        return 0;
+    }
 
     // Load font (adjust the path to where the font file is located)
     font = TTF_OpenFont("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 18);
@@ -250,9 +254,12 @@ void update_screen() {
 // Append full strings to the expression buffer (e.g., for functions like "sin(")
 void append_to_expression_string(const char* str) {
     // Safeguard: Make sure the last part of the expression doesn't already contain this function
-    if (strlen(screen_buffer[current_line]) + strlen(str) < LINE_LENGTH - 1) {
+    size_t cur_len = strlen(screen_buffer[current_line]);
+    size_t str_len = strlen(str);
+    if (cur_len + str_len < LINE_LENGTH - 1) {
         // Append only if the last characters don't already match the function we're adding
-        if (strstr(screen_buffer[current_line], str) == NULL || strlen(screen_buffer[current_line]) == 0) {
+        // (checking only the end, so "sin(30)+sin(60)" can still be typed)
+        if (cur_len < str_len || strcmp(screen_buffer[current_line] + cur_len - str_len, str) != 0) {
             strcat(screen_buffer[current_line], str);
             cursor_position += strlen(str);
             update_screen();  // Update the screen after adding a string
@@ -332,7 +339,6 @@ void render_calculator() {
     SDL_Color purple_button_color = {128, 0, 128, 255};  // Purple
     SDL_Color blue_button_color = {0, 0, 255, 255};  // Blue
     SDL_Color green_button_color = {0, 255, 0, 255};  // Green
-    SDL_Color black_button_color = {0, 0, 0, 255};  // Black
 
     // Right-side buttons layout
     int right_x = 220;  // X position of the right-side buttons

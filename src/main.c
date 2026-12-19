@@ -2,7 +2,7 @@
 #include "sdl_engine.h"
 #include "math_engine.h"
 
-int main(int argc, char* args[]) {
+int main(void) {
     if (!init_sdl()) {
         printf("Failed to initialize SDL!\n");
         return -1;

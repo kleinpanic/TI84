@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2 and SDL2_ttf
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsdl2-dev libsdl2-ttf-dev
+      - name: Build (-Werror)
+        run: make CC=${{ matrix.cc }} WERROR=1
+      - name: Test expression evaluator
+        run: make CC=${{ matrix.cc }} WERROR=1 test

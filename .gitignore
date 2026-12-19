@@ -1,4 +1,6 @@
 obj/
+/TI84
+/tests/test_math_engine
 !*.bak
 !*.~
 !*.old

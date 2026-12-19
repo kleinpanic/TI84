@@ -8,9 +8,9 @@ extern SDL_Window* window;
 extern SDL_Renderer* renderer;
 
 // Declare functions
-int init_sdl();
-void close_sdl();
-void render_calculator();
+int init_sdl(void);
+void close_sdl(void);
+void render_calculator(void);
 void handle_input(int* quit);
 
 #endif
