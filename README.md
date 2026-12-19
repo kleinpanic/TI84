@@ -2,7 +2,7 @@
 
 A TI-84-style calculator for Linux, written in C with SDL2: a clickable keypad and a screen that evaluates arithmetic and trig/log expressions.
 
-[![CI](https://github.com/kleinpanic/ti84/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/ti84/actions/workflows/ci.yml)
+[![CI](https://github.com/kleinpanic/TI84/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/TI84/actions/workflows/ci.yml)
 
 This is an early-stage project. It draws the TI-84 keypad, but only part of it works yet (see [What works](#what-works)). `TODO.md` holds the plan for a full rewrite toward a complete TI-84 Plus emulator.
 
